@@ -574,12 +574,14 @@
 
   // यहाँ अपने GitHub Releases या Google Drive के डायरेक्ट डाउनलोड लिंक पेस्ट करें:
   const APP_DOWNLOAD_LINKS = {
-    bell_exe: "https://github.com/mpsirgsssdhauly-blip/mpsirgsssdhauly-blip.github.io/releases/download/v1.0/MP_Sir_School_Ghanti_Setup.exe",
+    bell_exe: "",
     bell_apk: "",       // जब Android APK / Play Store लिंक मिले, तब "" के बीच पेस्ट करें
     tax_exe: "https://github.com/mpsirgsssdhauly-dev/mpsirgsssdhauly-dev/releases/download/v1.0/MP_Sir_Tax_Calculator_Setup.exe",
     tax_apk: "",
-    mdm_exe: "https://github.com/mpsirgsssdhauly-blip/mpsirgsssdhauly-blip.github.io/releases/download/v1.0/MP_Sir_MDM_Setup.exe",
-    mdm_apk: ""
+    mdm_exe: "",
+    mdm_apk: "",
+    sam_exe: "",
+    sam_apk: ""
   };
 
   const APPS = [
@@ -615,6 +617,17 @@
       features: ["80C, NPS, HRA व मानक कटौती गणना", "तुरंत प्रिंट व तुलनात्मक सारांश"],
       exeKey: "tax_exe",
       apkKey: "tax_apk"
+    },
+    {
+      id: "sam",
+      title: "MP Sir — School Advance Management",
+      version: "Coming Soon • स्मार्ट विद्यालय प्रबंधन हब",
+      iconHtml: "🎓",
+      bg: "#e0e7ff",
+      desc: "विद्यार्थी पैनल, अभिभावक पैनल, School Corner और Staff Corner के साथ विद्यालय प्रबंधन का संपूर्ण स्मार्ट डिजिटल हब।",
+      features: ["विद्यार्थी व अभिभावक पैनल, उपस्थिति, परिणाम व PTM", "School Corner, Staff Corner व सार्वजनिक सूचना पट्ट"],
+      exeKey: "sam_exe",
+      apkKey: "sam_apk"
     }
   ];
 
@@ -653,8 +666,18 @@
           </ul>
         </div>
         <div class="dl-row">
-          <button class="btn btn-navy" data-dl-key="${app.exeKey}" data-dl-label="${app.title} (Windows .exe)">💻 Windows (.exe)</button>
-          <button class="btn btn-emerald" data-dl-key="${app.apkKey}" data-dl-label="${app.title} (Android)">📱 Android (.apk)</button>
+          ${(() => {
+            const hasExe = !!(APP_DOWNLOAD_LINKS[app.exeKey] || "").trim();
+            const hasApk = !!(APP_DOWNLOAD_LINKS[app.apkKey] || "").trim();
+            return `
+              <button class="btn ${hasExe ? 'btn-navy' : 'btn-outline'}" data-dl-key="${app.exeKey}" data-dl-label="${app.title} (Windows .exe)">
+                ${hasExe ? '💻 Windows (.exe)' : '⏳ Windows (Coming Soon)'}
+              </button>
+              <button class="btn ${hasApk ? 'btn-emerald' : 'btn-outline'}" data-dl-key="${app.apkKey}" data-dl-label="${app.title} (Android .apk)">
+                ${hasApk ? '📱 Android (.apk)' : '⏳ Android (Coming Soon)'}
+              </button>
+            `;
+          })()}
         </div>
       </article>
     `).join("");
@@ -667,16 +690,15 @@
       showToast("डाउनलोड शुरू हो रहा है...");
       return;
     }
-    document.getElementById("dl-modal-title").textContent = label;
+    document.getElementById("dl-modal-title").textContent = "⏳ Coming Soon — " + label;
     document.getElementById("dl-modal-body").innerHTML = `
-      <p style="margin-top:0;">इस बटन का डायरेक्ट डाउनलोड लिंक अभी जोड़ा जाना बाकी है।</p>
-      <ol style="padding-left:18px;margin-bottom:10px;">
-        <li>अपनी <strong>.exe</strong> या <strong>.apk</strong> फ़ाइल को <strong>GitHub Releases</strong> (या Google Drive) पर अपलोड करें।</li>
-        <li>इस वेबसाइट फ़ाइल के कोड में <code>APP_DOWNLOAD_LINKS.${key}</code> के सामने वह लिंक पेस्ट करें।</li>
-      </ol>
-      <p style="margin:0;color:var(--muted);font-size:12.5px;">लिंक जोड़ते ही विज़िटर एक क्लिक में सीधे फ़ाइल डाउनलोड कर सकेंगे।</p>
+      <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;color:#9a3412;">
+        <p style="margin:0 0 8px;font-weight:700;font-size:15px;">यह वर्ज़न बहुत जल्द आ रहा है (Coming Soon)!</p>
+        <p style="margin:0;font-size:13.5px;color:#7c2d12;">इस सॉफ्टवेयर की <strong>${key.endsWith('_apk') ? 'Android (.apk)' : 'Windows (.exe)'}</strong> फ़ाइल पर कार्य चल रहा है। तैयार होते ही यह यहाँ डाउनलोड के लिए उपलब्ध हो जाएगी।</p>
+      </div>
     `;
     document.getElementById("dl-modal").classList.add("open");
+    showToast("⏳ Coming Soon — बहुत जल्द उपलब्ध होगा!");
   }
 
   document.addEventListener("click", (e) => {
