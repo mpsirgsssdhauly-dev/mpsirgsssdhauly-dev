@@ -585,12 +585,15 @@
     <div class="two-col">
       <div class="card">
         <h3 style="margin:0;color:var(--navy);">Privacy Policy (गोपनीयता नीति)</h3>
-        <p style="margin:0;font-size:13.5px;">MP Sir Digital Portal और हमारे द्वारा बनाए गए ऐप्स (School Ghanti, Tax Calculator, MP Sir MDM) यूज़र्स की गोपनीयता का पूरा सम्मान करते हैं:</p>
+        <p style="margin:0;font-size:13.5px;">MP Sir Digital Portal और हमारे द्वारा बनाए गए ऐप्स — <strong>MP Sir — Tax Calculator</strong> (<code>com.mpsir.taxcalculator</code>), <strong>MP Sir — MDM (PM POSHAN)</strong> (<code>com.mpsir.mdm</code>), एवं <strong>MP Sir — School Ghanti</strong> (<code>com.mpsir.schoolghanti</code>) — यूज़र्स की गोपनीयता का पूरा सम्मान करते हैं:</p>
         <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;">
-          <li>आपका विद्यालय और उपस्थिति डेटा आपके अपने डिवाइस (Local Storage) में ही सुरक्षित रहता है।</li>
-          <li>हम किसी भी उपयोगकर्ता का निजी डेटा किसी तीसरे पक्ष को नहीं बेचते या साझा नहीं करते।</li>
-          <li>भविष्य में Google AdSense चालू होने पर Google कुकीज़ के माध्यम से प्रासंगिक विज्ञापन दिखा सकता है, जिसे आप ब्राउज़र सेटिंग से नियंत्रित कर सकते हैं।</li>
+          <li><strong>100% ऑफ़लाइन डेटा सुरक्षा:</strong> आपका वेतन, विद्यालय, स्टॉक और उपस्थिति डेटा केवल आपके अपने डिवाइस (Local Storage) में ही सुरक्षित रहता है; कोई भी डेटा बाहरी सर्वर पर नहीं भेजा जाता।</li>
+          <li><strong>कोई डेटा संग्रह या साझा नहीं:</strong> हम किसी भी उपयोगकर्ता की निजी जानकारी एकत्र नहीं करते, न ही किसी तीसरे पक्ष को बेचते या साझा करते हैं।</li>
+          <li><strong>अनुमतियाँ (Permissions):</strong> फ़ाइल/स्टोरेज एक्सेस का उपयोग केवल आपके द्वारा JSON बैकअप लेने, MP3 जोड़ने या PDF रिपोर्ट सेव करने के लिए होता है।</li>
+          <li><strong>आयु वर्ग एवं विज्ञापन:</strong> हमारे Android ऐप्स मुख्यतः शिक्षकों व विद्यालय स्टाफ़ (18+) के लिए हैं और इनमें कोई थर्ड-पार्टी विज्ञापन (Ads) नहीं हैं।</li>
+          <li><strong>वेबसाइट AdSense:</strong> भविष्य में वेबसाइट पर Google AdSense चालू होने पर Google कुकीज़ का उपयोग कर सकता है, जिसे आप ब्राउज़र सेटिंग से नियंत्रित कर सकते हैं।</li>
         </ul>
+        <p style="margin:6px 0 0;font-size:12.5px;"><a href="privacy-policy.html" target="_blank" style="color:var(--navy);font-weight:700;text-decoration:underline;">📄 पूर्ण समर्पित Privacy Policy पेज खोलें (Play Store URL)</a></p>
         <h4 style="margin:8px 0 0;color:var(--navy);">Disclaimer (अस्वीकरण)</h4>
         <p style="margin:0;font-size:13px;color:#475569;">ये सभी ऐप्स शिक्षकों की सहायता के लिए स्वतंत्र रूप से बनाए गए यूटिलिटी टूल्स हैं, कोई आधिकारिक सरकारी पोर्टल नहीं। किसी भी विभागीय रिपोर्ट को जमा करने से पहले आंकड़ों का मिलान विभागीय आदेशों से अवश्य करें।</p>
       </div>
@@ -640,11 +643,11 @@
 
   // यहाँ अपने GitHub Releases या Google Drive के डायरेक्ट डाउनलोड लिंक पेस्ट करें:
   const APP_DOWNLOAD_LINKS = {
-    bell_exe: "",
-    bell_apk: "",       // जब Android APK / Play Store लिंक मिले, तब "" के बीच पेस्ट करें
+    bell_exe: "https://github.com/mpsirgsssdhauly-dev/mpsirgsssdhauly-dev/releases/download/v1.0/MP_Sir_School_Ghanti_Setup.exe",
+    bell_apk: "",       // जब Google Play Store लिंक लाइव हो, तब "" के बीच पेस्ट करें
     tax_exe: "https://github.com/mpsirgsssdhauly-dev/mpsirgsssdhauly-dev/releases/download/v1.0/MP_Sir_Tax_Calculator_Setup.exe",
     tax_apk: "",
-    mdm_exe: "",
+    mdm_exe: "https://github.com/mpsirgsssdhauly-dev/mpsirgsssdhauly-dev/releases/download/v1.0/MP_Sir_MDM_Setup.exe",
     mdm_apk: "",
     sam_exe: "",
     sam_apk: ""
@@ -739,8 +742,8 @@
               <button class="btn ${hasExe ? 'btn-navy' : 'btn-outline'}" data-dl-key="${app.exeKey}" data-dl-label="${app.title} (Windows .exe)">
                 ${hasExe ? '💻 Windows (.exe)' : '⏳ Windows (Coming Soon)'}
               </button>
-              <button class="btn ${hasApk ? 'btn-emerald' : 'btn-outline'}" data-dl-key="${app.apkKey}" data-dl-label="${app.title} (Android .apk)">
-                ${hasApk ? '📱 Android (.apk)' : '⏳ Android (Coming Soon)'}
+              <button class="btn ${hasApk ? 'btn-emerald' : 'btn-outline'}" data-dl-key="${app.apkKey}" data-dl-label="${app.title} (Google Play Store)">
+                ${hasApk ? '📲 Google Play Store' : '📲 Play Store (Coming Soon)'}
               </button>
             `;
           })()}
@@ -760,7 +763,7 @@
     document.getElementById("dl-modal-body").innerHTML = `
       <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;color:#9a3412;">
         <p style="margin:0 0 8px;font-weight:700;font-size:15px;">यह वर्ज़न बहुत जल्द आ रहा है (Coming Soon)!</p>
-        <p style="margin:0 0 12px;font-size:13.5px;color:#7c2d12;">इस सॉफ्टवेयर की <strong>${key.endsWith('_apk') ? 'Android (.apk)' : 'Windows (.exe)'}</strong> फ़ाइल पर कार्य चल रहा है। तैयार होते ही यह यहाँ डाउनलोड के लिए उपलब्ध हो जाएगी।</p>
+        <p style="margin:0 0 12px;font-size:13.5px;color:#7c2d12;">इस सॉफ्टवेयर का <strong>${key.endsWith('_apk') ? 'Google Play Store (Android ऐप)' : 'Windows (.exe)'}</strong> वर्ज़न बहुत जल्द Play Store पर उपलब्ध होगा।</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="https://youtu.be/gFkSJBTuLzI" target="_blank" rel="noopener noreferrer" class="btn" style="background:#dc2626;color:#fff;text-decoration:none;font-weight:800;">▶ YouTube चैनल सब्सक्राइब करें</a>
           ${key.startsWith('sam_') ? '<button type="button" class="btn btn-navy" data-sam-preview="1">🔍 नई ऐप की झलक देखें</button>' : ''}
@@ -826,6 +829,7 @@
 
   renderApps("home-apps-preview");
   renderApps("full-apps-grid");
+  if (location.hash === "#policy" || location.hash === "#privacy") switchTab("policy");
 })();
 </script>
 </body>
